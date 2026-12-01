@@ -1,0 +1,33 @@
+{
+  "max_daily_budget_company": 143.82,
+  "max_daily_budget_campaign": 68.93,
+  "max_shift_pct": 0.10,
+  "stop_loss_decline_pct": 0.20,
+  "stop_loss_window_days": 28,
+  "ceiling_breach_mode": "freeze",
+
+  "max_cumulative_shift_pct_7d": 0.30,
+  "cumulative_window_days": 7,
+  "max_rolling_spend_company_7d": 672.93,
+
+  "_note": "These are DEFAULTS, not the runtime switchboard. There is deliberately no kill_switch key in this file: the kill-switch is a row in darpa.control_flags, read at runtime (§9.4). Editing this file changes a build, not a running job. An operator may TIGHTEN either ceiling at runtime with a control_flags row of the same name; an override can never raise a ceiling.",
+  "_derived_from": {
+    "table": "darpa-pipeline.darpa.daily_google_ads",
+    "measured_on": "2026-11-25",
+    "window": "2026-10-26 .. 2026-11-24 (30 complete days, anchored to MAX(date))",
+    "company_daily_max_30d": 110.632152,
+    "company_daily_avg_30d": 83.594221,
+    "rolling_multiple": 1.15,
+    "company_multiple": 1.3,
+    "campaign_daily_max_30d": 45.955797,
+    "campaign_daily_max_30d_campaign": "12143548 Activities and Tours",
+    "campaign_multiple": 1.5,
+    "company_daily_max_90d_seasonal_peak": 159.289248,
+    "campaign_daily_max_90d_seasonal_peak": 78.55936,
+    "source_query": "see src/guardrails.py SOURCE_QUERY and §9 of system-design-doc-v1.md",
+    "supersedes": {
+      "max_daily_budget_company": 100,
+      "max_daily_budget_campaign": 35
+    }
+  }
+}

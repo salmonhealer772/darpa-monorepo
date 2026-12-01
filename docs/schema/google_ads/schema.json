@@ -1,0 +1,1807 @@
+{
+  "name": "darpa-pipeline:google_ads",
+  "tables": [
+    {
+      "name": "ad_group",
+      "type": "TABLE",
+      "comment": "Google Ads ad_group stream (ranged); MERGE-idempotent on ad_group_id, segments_date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "campaign_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "ad_group_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "metrics_impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "metrics_clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "metrics_cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "metrics_conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "metrics_conversions_value",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "segments_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ad_group_ad",
+      "type": "TABLE",
+      "comment": "Google Ads ad_group_ad stream (ranged); MERGE-idempotent on ad_group_ad_ad_id, segments_date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "ad_group_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_ad_ad_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "ad_group_ad_status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_ad_ad_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_ad_ad_final_urls",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "metrics_impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "metrics_clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "metrics_cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "metrics_conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "metrics_conversions_value",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "segments_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ad_group_ad_asset_view",
+      "type": "TABLE",
+      "comment": "Google Ads ad_group_ad_asset_view stream (ranged); MERGE-idempotent on ad_group_ad_asset_view_resource_name, segments_date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "ad_group_ad_asset_view_resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "ad_group_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "asset_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_ad_asset_view_field_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "metrics_impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "segments_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ad_group_audience_view",
+      "type": "TABLE",
+      "comment": "Google Ads ad_group_audience_view stream (ranged); MERGE-idempotent on ad_group_audience_view_resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "ad_group_audience_view_resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "ad_group_id",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "criterion_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "ad_group_criterion",
+      "type": "TABLE",
+      "comment": "Google Ads ad_group_criterion stream (snapshot); MERGE-idempotent on ad_group_id, ad_group_criterion_criterion_id. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "ad_group_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "ad_group_criterion_criterion_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "ad_group_criterion_keyword_text",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_criterion_keyword_match_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_criterion_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_criterion_status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_criterion_quality_info_quality_score",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "age_range_view",
+      "type": "TABLE",
+      "comment": "Google Ads age_range_view stream (ranged); MERGE-idempotent on age_range_view_resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "age_range_view_resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "age_range_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "asset",
+      "type": "TABLE",
+      "comment": "Google Ads asset stream (snapshot); MERGE-idempotent on asset_resource_name. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "asset_resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "asset_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "asset_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "asset_text_asset_text",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "asset_image_asset_full_size_url",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "asset_group",
+      "type": "TABLE",
+      "comment": "Google Ads asset_group stream (snapshot); MERGE-idempotent on asset_group_resource_name. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "asset_group_resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "asset_group_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "asset_group_status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "asset_group_campaign",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "asset_group_asset",
+      "type": "TABLE",
+      "comment": "Google Ads asset_group_asset stream (snapshot); MERGE-idempotent on asset_group_asset_resource_name. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "asset_group_asset_resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "asset_group_asset_asset_group",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "asset_group_asset_asset",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "asset_group_asset_field_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "asset_group_product_group_view",
+      "type": "TABLE",
+      "comment": "Google Ads asset_group_product_group_view stream (ranged); MERGE-idempotent on resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "asset_group",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "asset_group_signal",
+      "type": "TABLE",
+      "comment": "Google Ads asset_group_signal stream (snapshot); MERGE-idempotent on resource_name. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "asset_group",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "audience",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "search_theme_text",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "audience",
+      "type": "TABLE",
+      "comment": "Google Ads audience stream (snapshot); MERGE-idempotent on resource_name. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "audience_id",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "audience_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "audience_status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "audience_scope",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "audience_description",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "bidding_strategy",
+      "type": "TABLE",
+      "comment": "Google Ads bidding_strategy stream (snapshot); MERGE-idempotent on bidding_strategy_resource_name. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "bidding_strategy_resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "bidding_strategy_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "bidding_strategy_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "bidding_strategy_status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "campaign",
+      "type": "TABLE",
+      "comment": "Google Ads campaign stream (ranged); MERGE-idempotent on campaign_id, segments_date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "campaign_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "campaign_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "campaign_status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "campaign_advertising_channel_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "campaign_serving_status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "metrics_impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "metrics_clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "metrics_cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "metrics_conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "metrics_conversions_value",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "segments_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "campaign_audience_view",
+      "type": "TABLE",
+      "comment": "Google Ads campaign_audience_view stream (ranged); MERGE-idempotent on campaign_audience_view_resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "campaign_audience_view_resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "campaign_id",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "criterion_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "campaign_budget",
+      "type": "TABLE",
+      "comment": "Google Ads campaign_budget stream (snapshot); MERGE-idempotent on campaign_budget_resource_name. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "campaign_budget_resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "campaign_budget_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "campaign_budget_amount_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "campaign_budget_status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "campaign_criterion",
+      "type": "TABLE",
+      "comment": "Google Ads campaign_criterion stream (snapshot); MERGE-idempotent on campaign_id, campaign_criterion_criterion_id. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "campaign_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "campaign_criterion_criterion_id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "campaign_criterion_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "campaign_criterion_status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "campaign_criterion_keyword_text",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "campaign_search_term_view",
+      "type": "TABLE",
+      "comment": "Google Ads campaign_search_term_view stream (ranged); MERGE-idempotent on search_term, campaign_id, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "campaign_id",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "campaign_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "search_term",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "click_view",
+      "type": "TABLE",
+      "comment": "Google Ads click_view stream (single_day); MERGE-idempotent on gclid, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "gclid",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "ad_group_ad",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "keyword",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "page_number",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "click_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "conversion_action",
+      "type": "TABLE",
+      "comment": "Google Ads conversion_action stream (snapshot); MERGE-idempotent on resource_name. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "category",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "counting_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "customer",
+      "type": "TABLE",
+      "comment": "Google Ads customer stream (snapshot); MERGE-idempotent on id. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "descriptive_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "currency_code",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "time_zone",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "auto_tagging_enabled",
+          "type": "BOOLEAN",
+          "nullable": true
+        },
+        {
+          "name": "tracking_url_template",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "test_account",
+          "type": "BOOLEAN",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "customer_client",
+      "type": "TABLE",
+      "comment": "Google Ads customer_client stream (snapshot); MERGE-idempotent on id. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "descriptive_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "nullable": false
+        },
+        {
+          "name": "client_customer",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "currency_code",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "time_zone",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "customer_user_access",
+      "type": "TABLE",
+      "comment": "Google Ads customer_user_access stream (snapshot); MERGE-idempotent on email_address. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "email_address",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "access_role",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "access_creation_date_time",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "detail_placement_view",
+      "type": "TABLE",
+      "comment": "Google Ads detail_placement_view stream (ranged); MERGE-idempotent on resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "placement",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "display_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "group_placement_target_url",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "display_keyword_view",
+      "type": "TABLE",
+      "comment": "Google Ads display_keyword_view stream (ranged); MERGE-idempotent on resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "distance_view",
+      "type": "TABLE",
+      "comment": "Google Ads distance_view stream (ranged); MERGE-idempotent on resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "distance_bucket",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "expanded_landing_page_view",
+      "type": "TABLE",
+      "comment": "Google Ads expanded_landing_page_view stream (ranged); MERGE-idempotent on resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "expanded_final_url",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "gender_view",
+      "type": "TABLE",
+      "comment": "Google Ads gender_view stream (ranged); MERGE-idempotent on gender_view_resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "gender_view_resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "gender_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "geographic_view",
+      "type": "TABLE",
+      "comment": "Google Ads geographic_view stream (ranged); MERGE-idempotent on resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "country_criterion_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "location_type",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "landing_page_view",
+      "type": "TABLE",
+      "comment": "Google Ads landing_page_view stream (ranged); MERGE-idempotent on resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "unexpanded_final_url",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "location_view",
+      "type": "TABLE",
+      "comment": "Google Ads location_view stream (ranged); MERGE-idempotent on location_view_resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "location_view_resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "campaign_id",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "criterion_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "paid_organic_search_term_view",
+      "type": "TABLE",
+      "comment": "Google Ads paid_organic_search_term_view stream (ranged); MERGE-idempotent on search_term, campaign_id, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "campaign_id",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "search_term",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "product_group_view",
+      "type": "TABLE",
+      "comment": "Google Ads product_group_view stream (ranged); MERGE-idempotent on resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "search_term_view",
+      "type": "TABLE",
+      "comment": "Google Ads search_term_view stream (ranged); MERGE-idempotent on search_term, ad_group_id, campaign_id, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "campaign_id",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "campaign_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "ad_group_id",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "search_term",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "shopping_performance_view",
+      "type": "TABLE",
+      "comment": "Google Ads shopping_performance_view stream (ranged); MERGE-idempotent on resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "conversions_value",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "topic_view",
+      "type": "TABLE",
+      "comment": "Google Ads topic_view stream (ranged); MERGE-idempotent on resource_name, date. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "topic_path",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "impressions",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "clicks",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "cost_micros",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "conversions",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "user_interest",
+      "type": "TABLE",
+      "comment": "Google Ads user_interest stream (snapshot); MERGE-idempotent on resource_name. Source: googleAds:searchStream.",
+      "columns": [
+        {
+          "name": "resource_name",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "user_interest_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "user_interest_parent",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "customer_id",
+          "type": "STRING",
+          "nullable": false
+        },
+        {
+          "name": "last_seen_at",
+          "type": "TIMESTAMP",
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "driver": {
+    "name": "bigquery",
+    "meta": {
+      "dict": {
+        "Comment": "Description"
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+# darpa-dq-monitor on k3s (lima-ubuntu)
+#
+# Same shape the brief asks for (hourly scheduled check job + always-on HTTP status service),
+# running on the cluster that is actually reachable with the credentials this environment grants.
+# The Cloud Run equivalent is written out in deploy/cloudrun-intended.md - it is blocked by IAM
+# (the clientco-marketing SA has bigquery.dataOwner + bigquery.jobUser only; run.* / cloudscheduler.*
+# are denied), so the deployed surface is k3s.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: darpa-ops
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: dq-monitor-hourly
+  namespace: darpa-ops
+  labels:
+    app: darpa-dq-monitor
+spec:
+  schedule: "0 * * * *"
+  timeZone: "America/Los_Angeles"
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 600
+  successfulJobsHistoryLimit: 6
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 900
+      template:
+        metadata:
+          labels:
+            app: darpa-dq-monitor
+            role: checks
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: dq-monitor
+              image: darpa-dq-monitor:1.0.2
+              imagePullPolicy: IfNotPresent
+              env:
+                - name: GCP_PROJECT
+                  value: darpa-pipeline
+                - name: DQ_DATASET
+                  value: darpa_ops
+                - name: GOOGLE_APPLICATION_CREDENTIALS
+                  value: /secrets/key.json
+              resources:
+                requests:
+                  cpu: 100m
+                  memory: 256Mi
+                limits:
+                  cpu: 500m
+                  memory: 512Mi
+              volumeMounts:
+                - name: sa-key
+                  mountPath: /secrets
+                  readOnly: true
+          volumes:
+            - name: sa-key
+              secret:
+                secretName: darpa-sa-key
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dq-status
+  namespace: darpa-ops
+  labels:
+    app: darpa-dq-monitor
+    role: status
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: darpa-dq-monitor
+      role: status
+  template:
+    metadata:
+      labels:
+        app: darpa-dq-monitor
+        role: status
+    spec:
+      containers:
+        - name: dq-status
+          image: darpa-dq-monitor:1.0.2
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-m", "monitor.status"]
+          env:
+            - name: GCP_PROJECT
+              value: darpa-pipeline
+            - name: DQ_DATASET
+              value: darpa_ops
+            - name: PORT
+              value: "8088"
+            - name: GOOGLE_APPLICATION_CREDENTIALS
+              value: /secrets/key.json
+          ports:
+            - containerPort: 8088
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8088
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8088
+            initialDelaySeconds: 15
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+          volumeMounts:
+            - name: sa-key
+              mountPath: /secrets
+              readOnly: true
+      volumes:
+        - name: sa-key
+          secret:
+            secretName: darpa-sa-key
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dq-status
+  namespace: darpa-ops
+  labels:
+    app: darpa-dq-monitor
+    role: status
+spec:
+  type: NodePort
+  selector:
+    app: darpa-dq-monitor
+    role: status
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8088
+      nodePort: 30088

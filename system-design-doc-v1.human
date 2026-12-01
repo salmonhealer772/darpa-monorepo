@@ -1,0 +1,153 @@
+# DARPA — system design (human version)
+
+**Date: 2026-11-25** · The compressed form of `system-design-doc-v1.md`. Same content, no
+the-why — just the-what and the-how.
+
+## What it does (one line)
+Reads ad spend + website traffic + real bookings + quote/group revenue into one BigQuery database, then auto-
+shifts Google Ads budget toward whichever campaign earns the most **contribution margin
+per dollar**.
+
+## The 4 parts
+1. **Loaders** (hourly) — GA4 · Google Ads · Meta · clientco · Close → BigQuery.
+2. **Database** — the custom DB: spend + traffic + bookings joined at aggregate grain (per
+    day / campaign / brand).
+3. **Engine** — PyMC-Marketing MMM → budget decisions → Google Ads.
+4. **Dashboard** — clientco.dev (read-only).
+
+```
+GA4 · Google Ads · Meta · clientco · Close
+   │   (5 loaders, every hour)
+   ▼
+BigQuery           ← the database: spend + traffic + bookings joined
+   │
+   ├──────────────────┐
+   ▼                  ▼
+ENGINE             DASHBOARD
+(the MMM model)    (clientco.dev, read-only)
+   │
+   ▼
+Google Ads         ← the ONLY thing we write
+```
+
+## The margin model (the one formula)
+```
+revenue          = aggregate (price × guests, summed over adult/child/senior/student)
+variable_cost    = fixed_cost × ceil(guests / 8) + per_guest_cost × guests
+contribution_margin = revenue − variable_cost
+```
+- `fixed_cost` = per-departure block (guide, boat/van, permits, winery minimum, NPS base).
+    Charged per ran-tour, never per guest.
+- `per_guest_cost` = per-guest cost (winery fee/guest, food, NPS royalty, ferry seat).
+- Cost table (11 products): `references/cost-structure.md`.
+- Non-tour SKUs (gratuity, gear, fees) excluded from the target. ~27.6% of bookings have
+    no cost source → carried as NULL, never guessed.
+
+## Engine
+
+The engine is the autopilot for our ad money: every day it looks at what each campaign
+spent and what profit each one actually produced, then nudges budget toward whichever
+campaign earns the most profit per dollar — under hard caps so it can never overspend or
+swing wildly.
+
+How it works in plain english: the engine learns from history how each campaign behaves —
+how long an ad keeps paying off after we stop spending, and when more spend stops helping
+— and it factors out the seasonal pattern so the summer rush isn't mistaken for ad
+success. Then every day it re-solves how to split the budget across the campaigns we can
+actually write to, within per-campaign ceilings and a small step limit, and it only
+touches the live account in shadow mode until a human signs off.
+**How we know those two things — not assumed:** the "how long an ad keeps paying off"
+window is *measured* from the real click→booking lag in GA4 (p90 = 5 days, so we set the
+window to 14). The exact decay rate and the "when more spend stops helping" curve are both
+*fit by the model* from 3 years of spend-vs-margin history, and reported with confidence
+intervals — we don't hand-set them. That's the whole point of using PyMC-Marketing (the
+standard MMM library).
+
+
+**Model** — the thing that learns, from history, how much profit each campaign actually
+drives. Built in
+[`src/module.py`](https://github.com/clientco/darpa/blob/main/src/module.py).
+
+- `MMM` = Marketing Mix Modeling — the statistical model that figures out each campaign's
+    contribution.
+- `channel_columns` = the ad campaigns (the "inputs").
+- `target_column = "contribution_margin"` = the thing it's trying to predict (profit made
+    each day).
+- `GeometricAdstock(l_max=14)` = "how long an ad keeps paying off" — a fading effect over
+    a 14-day window.
+- `LogisticSaturation()` = "when more spend stops helping" — each extra dollar does less.
+- `yearly_seasonality` = the summer-vs-winter pattern, so the model doesn't confuse the
+    seasonal rush with ad success.
+- `build_mmm()` = the function that assembles all of this into the model.
+
+**Channels** — which campaigns we're allowed to look at and change.
+[`src/campaigns.py`](https://github.com/clientco/darpa/blob/main/src/campaigns.py)
+
+- `CAMPAIGNS` = the list of our 9 live ad campaigns (8 actually spending + 1 video at $0).
+- `resolve_writable_channels()` = figures out which of the 9 we can change — the 8
+    spending ones. Meta is read-only in v1 (we can't change Meta).
+
+**Optimizer** — the thing that finds the best way to split the budget.
+[`src/module.py`](https://github.com/clientco/darpa/blob/main/src/module.py)
+
+- `optimize_budget` = the function that does the math.
+- `budget_bounds = (0..ceiling)` = the rule that each campaign's budget must stay between
+    $0 and its ceiling (from
+    [`src/guardrails.py`](https://github.com/clientco/darpa/blob/main/src/guardrails.py)).
+- `budgets_to_optimize = 8` = only the 8 writable campaigns (never Meta).
+- `minimize_kwargs = {"method":"SLSQP"}` = the standard math algorithm that finds the best
+    split (SLSQP is a well-known optimizer).
+
+**Cadence** — how often it runs: train once a week (`darpa-mmm-train` Cloud Run job) (learn the patterns), decide once a day (`darpa-mmm-decide` Cloud Run job)
+(what to change), apply once a day (`darpa-apply` Cloud Run job) (make the change).
+
+**Writes** — the only things it's allowed to actually change, in
+[`src/apply.py`](https://github.com/clientco/darpa/blob/main/src/apply.py)
+
+- `SUPPORTED_ACTIONS = {set_budget, pause, enable}` = it can only do 3 things: change a
+    budget, pause a campaign, or unpause it.
+- [`src/ads.py`](https://github.com/clientco/darpa/blob/main/src/ads.py) is the only file
+    that talks to Google Ads (the actual ad system).
+- tROAS (a "target return on ad spend" knob) was dropped — it didn't fit the margin goal.
+
+## Safety (hard rules)
+- **Shadow by default** — `apply --shadow`; no live write until a named human + a passing
+    gate.
+- **Kill-switch** — a runtime row in `darpa.control_flags`; while true, nothing writes.
+- **Ceilings** — company / campaign / rolling-7d, derived from observed spend
+    (`references/observed-spend.md`).
+- **Shift caps** — ±10% per day + ±30% over any 7-day window.
+- **Idempotent + rollback** — dedup on `decision_id`; prior value recorded in
+    `budget_history`.
+- **Eval harness** — every decision scored (lift) into `decision_outcomes` (`darpa-eval` Cloud Run job). Shadow→live
+    gate: ≥20 measured decisions, ≥55% win rate, median lift > 0.
+
+## Tables
+- `daily_ga4`, `daily_google_ads`, `daily_meta`, `daily_clientco`, `daily_close_lead`, `daily_close_opportunity` — loaders.
+- `dim_activity_contribution_margin` — price + fixed_cost + per_guest_cost per tour.
+- `daily_contribution_margin` — the MMM target (`darpa-contribution-margin-builder` Cloud Run job) (dated by booking_created_at, keyed
+    booking_number).
+- `decisions` (proposed) · `decision_outcomes` (scored) · `budget_history` (rollback) ·
+    `control_flags` (kill-switch).
+
+## Deployment (5 Cloud Run jobs, darpa-pipeline, us-west1)
+| job | entry | trigger | size |
+|---|---|---|---|
+| `darpa-contribution-margin-builder` | contribution_margin_builder.py | daily | 512Mi/1CPU |
+| `darpa-mmm-train` | train.py | weekly | 4Gi/4CPU |
+| `darpa-mmm-decide` | decide.py | daily | 512Mi/1CPU |
+| `darpa-apply` | apply.py | daily, `--shadow` | 512Mi/1CPU |
+| `darpa-eval` | eval.py | daily | 512Mi/1CPU |
+
+## Campaign attribution (the branch)
+- **Core** = MMM — works with zero direct attribution.
+- **Enhancement** = email upload → Google/Meta match ("this booking → this campaign").
+    Unproven (0 match so far). If it fails, the system is unaffected.
+
+## Out of scope (v1)
+Meta writes · per-person LTV / email join · exact `totalCost` · keywords · targeting ·
+audiences · creatives · new campaigns.
+
+## Open questions
+1. **Model identification** — can 9 campaigns be separated, or are they collinear?
+2. **Spend ceiling basis** — what is the real hard cap, and on what measured basis?

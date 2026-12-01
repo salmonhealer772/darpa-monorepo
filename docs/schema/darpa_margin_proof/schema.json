@@ -1,0 +1,196 @@
+{
+  "name": "darpa-pipeline:darpa_margin_proof",
+  "tables": [
+    {
+      "name": "daily_margin",
+      "type": "TABLE",
+      "columns": [
+        {
+          "name": "date",
+          "type": "DATE",
+          "nullable": true
+        },
+        {
+          "name": "brand_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "booking_number",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "booking_created_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        },
+        {
+          "name": "booking_created_at_source",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "adults",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "children",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "seniors",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "students",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "infants",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "passengers",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "legs",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "priced_legs",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "unpriced_legs",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "revenue",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "cost",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "margin",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "margin_clientco",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "margin_close",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "data_quality",
+          "type": "STRING",
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "dim_activity_margin",
+      "type": "TABLE",
+      "comment": "SDD §8.1 margin inputs. The --seed-dim-documented path fills only the 11 costed products of §2, not the full 66-row dim.",
+      "columns": [
+        {
+          "name": "activity_id",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "activity_name",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "brand_id",
+          "type": "INTEGER",
+          "nullable": true
+        },
+        {
+          "name": "price_model",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "price_adult",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "price_child",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "price_senior",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "price_student",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "fixed_cost",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "per_guest_cost",
+          "type": "FLOAT",
+          "nullable": true
+        },
+        {
+          "name": "is_tour",
+          "type": "BOOLEAN",
+          "nullable": true
+        },
+        {
+          "name": "has_cost_source",
+          "type": "BOOLEAN",
+          "nullable": true
+        },
+        {
+          "name": "cost_source",
+          "type": "STRING",
+          "nullable": true
+        },
+        {
+          "name": "updated_at",
+          "type": "TIMESTAMP",
+          "nullable": true
+        }
+      ]
+    }
+  ],
+  "driver": {
+    "name": "bigquery",
+    "meta": {
+      "dict": {
+        "Comment": "Description"
+      }
+    }
+  }
+}

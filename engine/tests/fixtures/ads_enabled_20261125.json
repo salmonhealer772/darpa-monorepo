@@ -1,0 +1,28 @@
+{
+  "_source": "Google Ads API v23 googleAds:searchStream, customer REDACTED, read 2026-11-25",
+  "_queries": [
+    "SELECT campaign.id, campaign.name, campaign.status, campaign.advertising_channel_type, campaign.bidding_strategy_type, campaign.bidding_strategy, campaign.campaign_budget, campaign_budget.id, campaign_budget.name, campaign_budget.amount_micros, campaign_budget.reference_count, campaign_budget.explicitly_shared, campaign_budget.delivery_method FROM campaign WHERE campaign.status = 'ENABLED'",
+    "SELECT campaign.id, campaign.name, campaign.status, campaign.campaign_budget FROM campaign WHERE campaign.campaign_budget = 'customers/REDACTED/campaignBudgets/13478857808'",
+    "SELECT campaign_budget.id, campaign_budget.name, campaign_budget.amount_micros, campaign_budget.reference_count, campaign_budget.explicitly_shared FROM campaign_budget WHERE campaign_budget.reference_count > 1"
+  ],
+  "enabled_campaigns": [
+    {"campaign_id": "12143548", "name": "Activities and Tours", "channel": "SEARCH", "bidding_strategy_type": "MAXIMIZE_CONVERSION_VALUE", "bidding_strategy": "customers/REDACTED/biddingStrategies/11012437878", "budget_id": "13478857808", "budget_amount_micros": "25000000", "budget_reference_count": "2", "budget_explicitly_shared": true, "spend_30d": 743.77},
+    {"campaign_id": "806052465", "name": "Wine Tours", "channel": "SEARCH", "bidding_strategy_type": "MAXIMIZE_CONVERSIONS", "bidding_strategy": null, "budget_id": "1082394164", "budget_amount_micros": "15000000", "budget_reference_count": "1", "budget_explicitly_shared": false, "spend_30d": 445.80},
+    {"campaign_id": "1001110748", "name": "clientco Tour Center", "channel": "SMART", "bidding_strategy_type": "TARGET_SPEND", "bidding_strategy": "customers/REDACTED/biddingStrategies/6818536111", "budget_id": "1285475212", "budget_amount_micros": "11000000", "budget_reference_count": "1", "budget_explicitly_shared": false, "spend_30d": 340.18},
+    {"campaign_id": "9222446295", "name": "clientco Winery Tour", "channel": "SMART", "bidding_strategy_type": "TARGET_SPEND", "bidding_strategy": "customers/REDACTED/biddingStrategies/6827090954", "budget_id": "6793467506", "budget_amount_micros": "10000000", "budget_reference_count": "1", "budget_explicitly_shared": false, "spend_30d": 301.18},
+    {"campaign_id": "21434214431", "name": "Website traffic-Search-clientco", "channel": "SEARCH", "bidding_strategy_type": "MAXIMIZE_CONVERSIONS", "bidding_strategy": null, "budget_id": "13708438309", "budget_amount_micros": "15000000", "budget_reference_count": "1", "budget_explicitly_shared": false, "spend_30d": 235.75},
+    {"campaign_id": "21366937104", "name": "clientco_Website traffic-Performance", "channel": "PERFORMANCE_MAX", "bidding_strategy_type": "MAXIMIZE_CONVERSION_VALUE", "bidding_strategy": null, "budget_id": "13650343407", "budget_amount_micros": "17000000", "budget_reference_count": "1", "budget_explicitly_shared": false, "spend_30d": 173.56},
+    {"campaign_id": "19760378769", "name": "clientco.com", "channel": "SEARCH", "bidding_strategy_type": "MAXIMIZE_CONVERSIONS", "bidding_strategy": null, "budget_id": "12399110369", "budget_amount_micros": "5000000", "budget_reference_count": "1", "budget_explicitly_shared": false, "spend_30d": 146.51},
+    {"campaign_id": "51897508", "name": "Outdoor Ed", "channel": "SEARCH", "bidding_strategy_type": "MANUAL_CPC", "bidding_strategy": null, "budget_id": "242668", "budget_amount_micros": "5000000", "budget_reference_count": "1", "budget_explicitly_shared": false, "spend_30d": 120.83},
+    {"campaign_id": "19261221039", "name": "clientco Adventur...", "channel": "VIDEO", "bidding_strategy_type": "MANUAL_CPV", "bidding_strategy": null, "budget_id": "12128939465", "budget_amount_micros": "50000000", "budget_reference_count": "1", "budget_explicitly_shared": false, "spend_30d": 0.0}
+  ],
+  "shared_budget": {
+    "budget_id": "13478857808",
+    "name": "Portfolio Maximize Conversions Value_1462048-300-1712511339541- created on 04/07/2024 10:35 AM",
+    "amount_micros": "25000000",
+    "reference_count": "2",
+    "explicitly_shared": true,
+    "campaign_ids": ["12143548", "14541808"],
+    "campaign_statuses": {"12143548": "ENABLED", "14541808": "PAUSED"}
+  }
+}

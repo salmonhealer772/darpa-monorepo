@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARPA Dashboard</title>
+<link rel="icon" type="image/png" href="/clientco-mark-red.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-brand">
+    <img class="logo" src="/clientco-logo-white.svg" alt="clientco">
+    <div class="brand-text">
+      <h1>DARPA Dashboard</h1>
+      <p class="subtitle">Ad spend · Database · Attribution</p>
+    </div>
+  </div>
+  <div class="masthead-meta" id="meta">Loading…</div>
+</header>
+
+<main class="grid">
+
+  <!-- Spend config -->
+  <section class="card card-wide" id="card-spend">
+    <h2>Ad spend per day, by campaign</h2>
+    <div class="range-selector" id="range-selector">
+      <button data-range="7">1W</button>
+      <button data-range="30" class="active">1M</button>
+      <button data-range="90">3M</button>
+      <button data-range="180">6M</button>
+      <button data-range="365">1Y</button>
+      <button data-range="ytd">YTD</button>
+      <button data-range="all">ALL</button>
+    </div>
+    <div class="chart-wrap tall"><canvas id="chart-spend-stacked"></canvas></div>
+    <div class="legend-controls">
+      <button id="reverse-selection" class="reverse-btn">Reverse selection</button>
+    </div>
+    <div class="legend" id="spend-legend"></div>
+    <details class="campaign-details">
+      <summary>Campaign details (budget · bidding · channel)</summary>
+      <div class="table-wrap"><table id="table-spend"></table></div>
+    </details>
+  </section>
+
+  <!-- Database / streaming -->
+  <section class="card card-wide" id="card-margin">
+    <h2>Revenue &amp; contribution margin</h2>
+    <div class="range-selector" id="margin-range-selector">
+      <button data-range="7">1W</button>
+      <button data-range="30" class="active">1M</button>
+      <button data-range="90">3M</button>
+      <button data-range="180">6M</button>
+      <button data-range="365">1Y</button>
+      <button data-range="ytd">YTD</button>
+      <button data-range="all">ALL</button>
+    </div>
+    <div class="chart-wrap tall"><canvas id="chart-margin-time"></canvas></div>
+    <div class="legend-controls">
+      <button id="margin-reverse-selection" class="reverse-btn">Reverse selection</button>
+    </div>
+    <div class="legend" id="margin-legend"></div>
+  </section>
+
+  <!-- Attribution -->
+  <section class="card card-wide" id="card-attribution">
+    <h2>Ads attribution</h2>
+    <p class="attribution-note">These are ad attributions from clientco — sold trips matched back to a Google Ads campaign.</p>
+    <div class="attribution-top">
+      <div class="donut-box">
+        <div class="donut-title" id="donut-title">Attributed vs unattributed clientco sales</div>
+        <div class="donut-wrap">
+          <canvas id="chart-attributed-donut"></canvas>
+          <div class="donut-center" id="donut-center"></div>
+        </div>
+      </div>
+      <div class="kpis" id="attribution-kpis"></div>
+    </div>
+
+    <div class="range-selector" id="attrib-range-selector">
+      <button data-range="7">1W</button>
+      <button data-range="30" class="active">1M</button>
+      <button data-range="90">3M</button>
+      <button data-range="180">6M</button>
+      <button data-range="365">1Y</button>
+      <button data-range="ytd">YTD</button>
+      <button data-range="all">ALL</button>
+    </div>
+    <div class="metric-toggle">
+      <button id="metric-revenue" class="active">Revenue</button>
+      <button id="metric-margin">Margin</button>
+    </div>
+    <div class="chart-wrap tall"><canvas id="chart-campaign-stacked"></canvas></div>
+    <div class="legend-controls">
+      <button id="attrib-reverse" class="reverse-btn">Reverse selection</button>
+    </div>
+    <div class="legend" id="attrib-legend"></div>
+  </section>
+
+</main>
+
+<footer class="foot">Read-only visibility · data refreshed from BigQuery</footer>
+
+<script src="/chart.umd.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
